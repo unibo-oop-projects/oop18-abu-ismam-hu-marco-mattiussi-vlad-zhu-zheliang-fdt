@@ -1,0 +1,640 @@
+Found a 44 line (232 tokens) duplication in the following files: 
+Starting at line 24 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/GridButton.java
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/PathButton.java
+
+        text = new Text(name);
+        text.setFill(Color.DEEPPINK);
+        /* REALIZZAZIONE DI OGNI TILE */
+        final Rectangle bg = new Rectangle(ViewConstants.BUTTON_SIZE,ViewConstants.BUTTON_SIZE);
+        bg.setOpacity(100);
+        /* grass image */
+        final ImageView img = new ImageView(LOGO);
+        img.setFitWidth(50);
+        img.setFitHeight(50);
+        bg.setFill(new ImagePattern(LOGO));
+        
+        
+        setAlignment(Pos.CENTER);
+            setRotate(-0.5);
+            getChildren().addAll(bg, text);
+
+            setOnMouseEntered(event -> {
+                text.setTranslateX(10);
+                bg.setFill(Color.CYAN);
+                text.setFill(Color.BLACK);
+            });
+
+            setOnMouseExited(event -> {
+                bg.setTranslateX(0);
+                text.setTranslateX(0);
+                bg.setFill(new ImagePattern(LOGO));
+                text.setFill(Color.DEEPPINK);
+            });
+
+            final DropShadow drop = new DropShadow(50, Color.WHITE);
+            drop.setInput(new Glow());
+
+            setOnMousePressed(event -> setEffect(drop));
+            setOnMouseReleased(event -> setEffect(null));  
+            }
+    
+    public void setPosition(final Pair<Integer, Integer> p){
+        this.position=p;
+    }
+    
+    public Pair<Integer, Integer> getPosition() {
+        return this.position;
+    }
+}
+=====================================================================
+Found a 36 line (213 tokens) duplication in the following files: 
+Starting at line 25 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/MenuButton.java
+Starting at line 26 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/VolumeButton.java
+
+    public MenuButton(final String name) {
+        super();
+        text = new Text(name);
+        final InputStream is = this.getClass().getResourceAsStream("/JOJO____.ttf");
+        text.setFont(Font.loadFont(is, ViewConstants.BUTTON_SIZE / 2));
+        text.setFill(Color.DEEPPINK);
+
+        final Rectangle bg = new Rectangle(300, 70); 
+        bg.setOpacity(0.8);
+        bg.setFill(Color.CYAN);
+
+        setAlignment(Pos.CENTER);
+            setRotate(-0.5);
+            getChildren().addAll(bg, text);
+
+            setOnMouseEntered(event -> {
+                bg.setTranslateX(10);
+                text.setTranslateX(10);
+                bg.setFill(Color.WHITE);
+                text.setFill(Color.BLACK);
+            });
+
+            setOnMouseExited(event -> {
+                bg.setTranslateX(0);
+                text.setTranslateX(0);
+                bg.setFill(Color.CYAN);
+                text.setFill(Color.DEEPPINK);
+            });
+
+            final DropShadow drop = new DropShadow(50, Color.WHITE);
+            drop.setInput(new Glow());
+
+            setOnMousePressed(event -> setEffect(drop));
+            setOnMouseReleased(event -> setEffect(null));
+    }
+}
+=====================================================================
+Found a 14 line (200 tokens) duplication in the following files: 
+Starting at line 85 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/test/MapTest.java
+Starting at line 107 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/test/MapTest.java
+
+        final Pair<Integer, Integer> d = new Pair<>(15, 15);
+        final Pair<Integer, Integer> e = new Pair<>(2, 15);
+
+        assertSame("",s.getTileList().get(s.fromPairToInt(a)).getStatus(),Status.PATH);
+        System.out.print("5,10 ok\n");
+        assertSame("",s.getTileList().get(s.fromPairToInt(b)).getStatus(),Status.PATH);
+        System.out.print("10,10 ok\n");
+        assertSame("",s.getTileList().get(s.fromPairToInt(c)).getStatus(),Status.PATH);
+        System.out.print("10,5 ok\n");
+        assertSame("",s.getTileList().get(s.fromPairToInt(d)).getStatus(),Status.PATH);
+        System.out.print("15,5 ok\n");
+        assertNotSame("",s.getTileList().get(s.fromPairToInt(e)).getStatus(),Status.PATH);
+        System.out.print("Normal path complete");
+    }
+=====================================================================
+Found a 15 line (181 tokens) duplication in the following files: 
+Starting at line 7 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 7 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+public class NormalMap extends AbstractMapModel{
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    void generatePath() {
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {     // da 5,0 a 5,10 da sx a dx
+            if (this.getTileList().get(i).getPosition().getX() == 5 && this.getTileList().get(i).getPosition().getY() <= 10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {     // da 5,10 a 15,10 da sopra a sotto
+            if (this.getTileList().get(i).getPosition().getX() >= 5 && this.getTileList().get(i).getPosition().getX() <= 15 && this.getTileList().get(i).getPosition().getY()==10) {
+=====================================================================
+Found a 26 line (167 tokens) duplication in the following files: 
+Starting at line 405 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/GameScreen.java
+Starting at line 461 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/GameScreen.java
+
+                        if (e.getLocation().getX() == b.position.getX() && e.getLocation().getY() == b.position.getY()) {
+
+
+                            for (Tower v:t) {
+                                if (v.getLocation().equals(b.getPosition())) {
+                                    if (v.getType() == TowerType.BASIC) {
+                                        final ImageView img = new ImageView(emerald);
+                                        img.setFitWidth(BUTTONSIZE);
+                                        img.setFitHeight(BUTTONSIZE);
+                                        b.getChildren().add(img);
+                                    }
+                                    if (v.getType() == TowerType.CANNON) {
+                                        final ImageView img2 = new ImageView(amethyst);
+                                        img2.setFitWidth(BUTTONSIZE);
+                                        img2.setFitHeight(BUTTONSIZE);
+                                        b.getChildren().add(img2);
+                                    }
+                                    if (v.getType() == TowerType.RANGED) {
+                                        final ImageView img4 = new ImageView(ruby);
+                                        img4.setFitWidth(BUTTONSIZE);
+                                        img4.setFitHeight(BUTTONSIZE);
+                                        b.getChildren().add(img4);
+                                    }
+                                }
+                            }
+                        }
+=====================================================================
+Found a 11 line (163 tokens) duplication in the following files: 
+Starting at line 62 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/test/MapTest.java
+Starting at line 85 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/test/MapTest.java
+Starting at line 107 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/test/MapTest.java
+
+        final Pair<Integer, Integer> d = new Pair<>(15, 5);
+        final Pair<Integer, Integer> e = new Pair<>(2, 15);
+
+        assertSame("",s.getTileList().get(s.fromPairToInt(a)).getStatus(),Status.PATH);
+        System.out.print("5,10 ok\n");
+        assertSame("",s.getTileList().get(s.fromPairToInt(b)).getStatus(),Status.PATH);
+        System.out.print("10,10 ok\n");
+        assertSame("",s.getTileList().get(s.fromPairToInt(c)).getStatus(),Status.PATH);
+        System.out.print("10,5 ok\n");
+        assertSame("",s.getTileList().get(s.fromPairToInt(d)).getStatus(),Status.PATH);
+        System.out.print("15,5 ok\n");
+=====================================================================
+Found a 30 line (153 tokens) duplication in the following files: 
+Starting at line 72 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Lose.java
+Starting at line 73 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Win.java
+
+            text.setFont(Font.loadFont("file:res/JOJO____.ttf", 30));
+            text.setFill(Color.DEEPPINK);
+            
+            final Rectangle bg = new Rectangle(ViewConstants.BUTTON_SIZE*10,ViewConstants.BUTTON_SIZE*3);
+            bg.setOpacity(0.8);
+            bg.setFill(Color.CYAN);
+            
+              setAlignment(Pos.CENTER);
+                setRotate(-0.5);
+                getChildren().addAll(bg, text);
+
+                setOnMouseEntered(event -> {
+                    bg.setFill(Color.WHITE);
+                    text.setFill(Color.BLACK);
+                });
+
+                setOnMouseExited(event -> {
+                    bg.setFill(Color.CYAN);
+                    text.setFill(Color.DEEPPINK);
+                });
+
+                final DropShadow drop = new DropShadow(50, Color.WHITE);
+                drop.setInput(new Glow());
+
+                setOnMousePressed(event -> setEffect(drop));
+                setOnMouseReleased(event -> setEffect(null));  
+        }
+    }
+    
+}
+=====================================================================
+Found a 27 line (131 tokens) duplication in the following files: 
+Starting at line 75 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Lose.java
+Starting at line 76 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Win.java
+Starting at line 96 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/Difficulty.java
+
+            final Rectangle bg = new Rectangle(ViewConstants.BUTTON_SIZE*10,ViewConstants.BUTTON_SIZE*3);
+            bg.setOpacity(0.8);
+            bg.setFill(Color.CYAN);
+            
+              setAlignment(Pos.CENTER);
+                setRotate(-0.5);
+                getChildren().addAll(bg, text);
+
+                setOnMouseEntered(event -> {
+                    bg.setFill(Color.WHITE);
+                    text.setFill(Color.BLACK);
+                });
+
+                setOnMouseExited(event -> {
+                    bg.setFill(Color.CYAN);
+                    text.setFill(Color.DEEPPINK);
+                });
+
+                final DropShadow drop = new DropShadow(50, Color.WHITE);
+                drop.setInput(new Glow());
+
+                setOnMousePressed(event -> setEffect(drop));
+                setOnMouseReleased(event -> setEffect(null));  
+        }
+    }
+    
+}
+=====================================================================
+Found a 7 line (106 tokens) duplication in the following files: 
+Starting at line 15 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 15 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 27 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getX() == 5 && this.getTileList().get(i).getPosition().getY() <= 10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {     // da 5,10 a 15,10 da sopra a sotto
+            if (this.getTileList().get(i).getPosition().getX() >= 5 && this.getTileList().get(i).getPosition().getX() <= 15 && this.getTileList().get(i).getPosition().getY()==10) {
+=====================================================================
+Found a 7 line (105 tokens) duplication in the following files: 
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getX() >= 5 && this.getTileList().get(i).getPosition().getX() <= 15 && this.getTileList().get(i).getPosition().getY()==10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {       // da 15,10 a 15,20 da sx a dx
+            if (this.getTileList().get(i).getPosition().getX() == 15 && this.getTileList().get(i).getPosition().getY() >= 10) {
+=====================================================================
+Found a 7 line (105 tokens) duplication in the following files: 
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 33 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getX() >= 5 && this.getTileList().get(i).getPosition().getX() <= 15 && this.getTileList().get(i).getPosition().getY()==10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {       // da 15,10 a 15,20 da sx a dx
+            if (this.getTileList().get(i).getPosition().getX() == 15 && this.getTileList().get(i).getPosition().getY() >= 10) {
+=====================================================================
+Found a 16 line (100 tokens) duplication in the following files: 
+Starting at line 360 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/GameScreen.java
+Starting at line 382 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/GameScreen.java
+
+                        if (e.getLocation().equals(b.getPosition())) {
+                            final ImageView r = new ImageView(enemy);
+                            r.setFitWidth(BUTTONSIZE);
+                            r.setFitHeight(BUTTONSIZE);
+
+                            final ImageView r2 = new ImageView(tank);
+                            r2.setFitWidth(BUTTONSIZE);
+                            r2.setFitHeight(BUTTONSIZE);
+
+                            if (((Enemy) e).getEnemyType() == EnemyType.SIMPLE) {
+                            b.getChildren().add(r);
+                            }
+                            else {
+                                b.getChildren().add(r2);
+                            }
+                        }
+=====================================================================
+Found a 18 line (97 tokens) duplication in the following files: 
+Starting at line 94 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/Difficulty.java
+Starting at line 107 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/PlayerName.java
+
+            text.setFill(Color.DEEPPINK);
+
+            final Rectangle bg = new Rectangle(ViewConstants.BUTTON_SIZE * 6, ViewConstants.BUTTON_SIZE * 3);
+            bg.setOpacity(0.8);
+            bg.setFill(Color.CYAN);
+
+            setAlignment(Pos.CENTER);
+            setRotate(-0.5);
+            getChildren().addAll(bg, text);
+
+            setOnMouseEntered(event -> {
+                bg.setFill(Color.WHITE);
+                text.setFill(Color.BLACK);
+                });
+
+            setOnMouseExited(event -> {
+                bg.setFill(Color.CYAN);
+                text.setFill(Color.DEEPPINK);
+=====================================================================
+Found a 18 line (88 tokens) duplication in the following files: 
+Starting at line 52 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Lose.java
+Starting at line 52 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Win.java
+
+        text.setTranslateX(675);
+        space.getChildren().addAll(bg,text,bt);
+        pane.getChildren().add(space);
+
+        final Scene scene = new Scene(pane);
+            primaryStage.setTitle("Difficulty");
+            primaryStage.setOnCloseRequest(e -> Platform.exit());
+            primaryStage.setScene(scene);
+            primaryStage.setResizable(true);
+            primaryStage.show();
+        
+    }
+    
+    public class ButtonD extends StackPane{
+
+        private final Text text;
+        
+        public ButtonD(final String name) {
+=====================================================================
+Found a 7 line (84 tokens) duplication in the following files: 
+Starting at line 15 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 15 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 27 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getX() == 5 && this.getTileList().get(i).getPosition().getY() <= 10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {     // da 5,10 a 15,10 da sopra a sotto
+            if (this.getTileList().get(i).getPosition().getX() >= 5 && this.getTileList().get(i).getPosition().getX() <= 15 && this.getTileList().get(i).getPosition().getY()==10) {
+=====================================================================
+Found a 7 line (84 tokens) duplication in the following files: 
+Starting at line 15 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 15 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 27 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 39 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getX() == 5 && this.getTileList().get(i).getPosition().getY() <= 10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {     // da 5,10 a 15,10 da sopra a sotto
+            if (this.getTileList().get(i).getPosition().getX() >= 5 && this.getTileList().get(i).getPosition().getX() <= 15 && this.getTileList().get(i).getPosition().getY()==10) {
+=====================================================================
+Found a 7 line (84 tokens) duplication in the following files: 
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 45 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getX() >= 5 && this.getTileList().get(i).getPosition().getX() <= 15 && this.getTileList().get(i).getPosition().getY()==10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {       // da 15,10 a 15,20 da sx a dx
+            if (this.getTileList().get(i).getPosition().getX() == 15 && this.getTileList().get(i).getPosition().getY() >= 10) {
+=====================================================================
+Found a 7 line (84 tokens) duplication in the following files: 
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 33 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getX() >= 5 && this.getTileList().get(i).getPosition().getX() <= 10 && this.getTileList().get(i).getPosition().getY() == 10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {     // da 10,10 a 10,5 da dx a sx
+            if (this.getTileList().get(i).getPosition().getX() == 10 && this.getTileList().get(i).getPosition().getY() >= 5 && this.getTileList().get(i).getPosition().getY() <= 10) {
+=====================================================================
+Found a 7 line (84 tokens) duplication in the following files: 
+Starting at line 39 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 45 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getX() == 15 && this.getTileList().get(i).getPosition().getY() >= 5 && this.getTileList().get(i).getPosition().getY() <= 15) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {      // da 15,15 a 2,15 da sotto a sopra
+            if (this.getTileList().get(i).getPosition().getX() >= 2 && this.getTileList().get(i).getPosition().getX() <= 15 && this.getTileList().get(i).getPosition().getY() == 15) {
+=====================================================================
+Found a 16 line (84 tokens) duplication in the following files: 
+Starting at line 75 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Lose.java
+Starting at line 76 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Win.java
+Starting at line 109 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/PlayerName.java
+
+            final Rectangle bg = new Rectangle(ViewConstants.BUTTON_SIZE*10,ViewConstants.BUTTON_SIZE*3);
+            bg.setOpacity(0.8);
+            bg.setFill(Color.CYAN);
+            
+              setAlignment(Pos.CENTER);
+                setRotate(-0.5);
+                getChildren().addAll(bg, text);
+
+                setOnMouseEntered(event -> {
+                    bg.setFill(Color.WHITE);
+                    text.setFill(Color.BLACK);
+                });
+
+                setOnMouseExited(event -> {
+                    bg.setFill(Color.CYAN);
+                    text.setFill(Color.DEEPPINK);
+=====================================================================
+Found a 7 line (83 tokens) duplication in the following files: 
+Starting at line 15 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 15 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 27 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 33 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 45 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getX() == 5 && this.getTileList().get(i).getPosition().getY() <= 10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {     // da 5,10 a 15,10 da sopra a sotto
+            if (this.getTileList().get(i).getPosition().getX() >= 5 && this.getTileList().get(i).getPosition().getX() <= 15 && this.getTileList().get(i).getPosition().getY()==10) {
+=====================================================================
+Found a 7 line (83 tokens) duplication in the following files: 
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+Starting at line 39 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getX() >= 5 && this.getTileList().get(i).getPosition().getX() <= 15 && this.getTileList().get(i).getPosition().getY()==10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));	
+            }
+        }
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {       // da 15,10 a 15,20 da sx a dx
+            if (this.getTileList().get(i).getPosition().getX() == 15 && this.getTileList().get(i).getPosition().getY() >= 10) {
+=====================================================================
+Found a 8 line (81 tokens) duplication in the following files: 
+Starting at line 78 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/test/MapTest.java
+Starting at line 100 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/test/MapTest.java
+
+    public void normalMapCheck() {
+
+        //path medio
+        final AbstractMapModel s = new NormalMap();
+        final Pair<Integer, Integer> a = new Pair<>(5, 0);
+        final Pair<Integer, Integer> b = new Pair<>(5, 10);
+        final Pair<Integer, Integer> c = new Pair<>(15, 10);
+        final Pair<Integer, Integer> d = new Pair<>(15, 15);
+=====================================================================
+Found a 10 line (65 tokens) duplication in the following files: 
+Starting at line 15 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/MenuButton.java
+Starting at line 18 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/MenuButton.java
+
+public class MenuButton extends StackPane{
+
+    private final Text text;
+    
+    public MenuButton(final String name) {
+        super();
+        text = new Text(name);
+        final InputStream is = this.getClass().getResourceAsStream("/JOJO____.ttf");
+        text.setFont(Font.loadFont(is, ViewConstants.BUTTON_SIZE/2));
+        text.setFill(Color.BLACK);
+=====================================================================
+Found a 5 line (60 tokens) duplication in the following files: 
+Starting at line 15 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/HardMap.java
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 21 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+            if (this.getTileList().get(i).getPosition().getY() == 10) {
+                this.getTileList().get(i).setStatus(Status.PATH);
+                this.getPathList().add(this.getTileList().get(i));
+            }
+        }
+=====================================================================
+Found a 11 line (60 tokens) duplication in the following files: 
+Starting at line 89 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Lose.java
+Starting at line 90 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Win.java
+Starting at line 110 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/Difficulty.java
+Starting at line 50 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/MenuButton.java
+Starting at line 51 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/VolumeButton.java
+
+                    bg.setFill(Color.CYAN);
+                    text.setFill(Color.DEEPPINK);
+                });
+
+                final DropShadow drop = new DropShadow(50, Color.WHITE);
+                drop.setInput(new Glow());
+
+                setOnMousePressed(event -> setEffect(drop));
+                setOnMouseReleased(event -> setEffect(null));  
+        }
+    }
+=====================================================================
+Found a 7 line (59 tokens) duplication in the following files: 
+Starting at line 31 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Lose.java
+Starting at line 31 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Win.java
+
+        final Text text = new Text("Yare Yare Daze...\n    Game Lost!\n      Loooser!");
+        final InputStream is = this.getClass().getResourceAsStream("/JOJO____.ttf");
+        text.setFont(Font.loadFont(is, 40));
+        text.setFill(Color.FUCHSIA);
+        
+        final VBox space = new VBox();
+        final Image img = new Image(this.getClass().getResourceAsStream("/lose.jpg"));
+=====================================================================
+Found a 13 line (56 tokens) duplication in the following files: 
+Starting at line 77 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Lose.java
+Starting at line 28 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/MenuButton.java
+Starting at line 78 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Win.java
+Starting at line 98 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/Difficulty.java
+Starting at line 111 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/PlayerName.java
+
+            bg.setFill(Color.CYAN);
+            
+              setAlignment(Pos.CENTER);
+                setRotate(-0.5);
+                getChildren().addAll(bg, text);
+
+                setOnMouseEntered(event -> {
+                    bg.setFill(Color.WHITE);
+                    text.setFill(Color.BLACK);
+                });
+
+                setOnMouseExited(event -> {
+                    bg.setFill(Color.CYAN);
+=====================================================================
+Found a 6 line (53 tokens) duplication in the following files: 
+Starting at line 19 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/MenuButton.java
+Starting at line 26 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/VolumeButton.java
+
+    public MenuButton(final String name) {
+        super();
+        text = new Text(name);
+        final InputStream is = this.getClass().getResourceAsStream("/JOJO____.ttf");
+        text.setFont(Font.loadFont(is, ViewConstants.BUTTON_SIZE/2));
+        text.setFill(Color.BLACK);
+=====================================================================
+Found a 11 line (53 tokens) duplication in the following files: 
+Starting at line 39 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/MenuButton.java
+Starting at line 37 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/PlaceTowerButton.java
+
+                bg.setFill(Color.CRIMSON);
+                text.setFill(Color.BLACK);
+            });
+
+            final DropShadow drop = new DropShadow(50, Color.WHITE);
+            drop.setInput(new Glow());
+
+            setOnMousePressed(event -> setEffect(drop));
+            setOnMouseReleased(event -> setEffect(null));  
+	}
+}
+=====================================================================
+Found a 19 line (53 tokens) duplication in the following files: 
+Starting at line 75 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/Difficulty.java
+Starting at line 89 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/PlayerName.java
+
+    }
+    /**
+     * 
+     * Button style.
+     *
+     */
+    public class ButtonD extends StackPane {
+
+        private final Text text;
+/**
+ * Button style.
+ * @param name name
+ */
+        public ButtonD(final String name) {
+            super();
+            final InputStream is = this.getClass().getResourceAsStream("/JOJO____.ttf");
+            text = new Text(name);
+            
+            text.setFont(Font.loadFont(is, 15));
+=====================================================================
+Found a 10 line (52 tokens) duplication in the following files: 
+Starting at line 49 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/GridButton.java
+Starting at line 89 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Lose.java
+Starting at line 46 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/PathButton.java
+Starting at line 90 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/gameview/Win.java
+Starting at line 110 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/Difficulty.java
+Starting at line 50 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/MenuButton.java
+Starting at line 51 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/view/mainmenu/VolumeButton.java
+
+                bg.setFill(new ImagePattern(LOGO));
+                text.setFill(Color.DEEPPINK);
+            });
+
+            final DropShadow drop = new DropShadow(50, Color.WHITE);
+            drop.setInput(new Glow());
+
+            setOnMousePressed(event -> setEffect(drop));
+            setOnMouseReleased(event -> setEffect(null));  
+            }
+=====================================================================
+Found a 9 line (50 tokens) duplication in the following files: 
+Starting at line 7 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/HardMap.java
+Starting at line 7 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/NormalMap.java
+Starting at line 7 of /home/danysk/git/oop18-abu-ismam-hu-marco-mattiussi-vlad-zhu-zheliang-fdt/src/model/map/SimpleMap.java
+
+public class HardMap extends AbstractMapModel {
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    void generatePath() {
+        for (int i = 0; i < this.getGridSize() * this.getGridSize(); i++) {
+            if (this.getTileList().get(i).getPosition().getY() == 10) {

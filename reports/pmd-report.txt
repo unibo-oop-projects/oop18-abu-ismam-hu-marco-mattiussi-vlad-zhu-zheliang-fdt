@@ -1,0 +1,102 @@
+src/controller/gamecontroller/GameLoop.java:18:	Avoid unused private fields such as 'i'.
+src/controller/gamecontroller/GameLoop.java:18:	Avoid unused private fields such as 'i'.
+src/model/GameModelImpl.java:4:	No need to import a type that lives in the same package
+src/model/GameModelImpl.java:4:	No need to import a type that lives in the same package
+src/model/GameModelImpl.java:5:	No need to import a type that lives in the same package
+src/model/GameModelImpl.java:5:	No need to import a type that lives in the same package
+src/model/enemy/EnemyImpl.java:26:	Private field 'type' could be made final; it is only initialized in the declaration or constructor.
+src/model/enemy/EnemyImpl.java:26:	Private field 'type' could be made final; it is only initialized in the declaration or constructor.
+src/model/enemy/EnemyImpl.java:66:	Avoid throwing null pointer exceptions.
+src/model/enemy/EnemyImpl.java:66:	Avoid throwing null pointer exceptions.
+src/model/enemy/EnemyImpl.java:150:	Parameter 'value' is not assigned and could be declared final
+src/model/enemy/EnemyImpl.java:150:	Parameter 'value' is not assigned and could be declared final
+src/model/map/HardMap.java:12:	Use explicit scoping instead of the default package private level
+src/model/map/HardMap.java:12:	Use explicit scoping instead of the default package private level
+src/model/map/MapTileImpl.java:25:	Document empty constructor
+src/model/map/MapTileImpl.java:25:	Document empty constructor
+src/model/map/NormalMap.java:12:	Use explicit scoping instead of the default package private level
+src/model/map/NormalMap.java:12:	Use explicit scoping instead of the default package private level
+src/model/map/SimpleMap.java:12:	Use explicit scoping instead of the default package private level
+src/model/map/SimpleMap.java:12:	Use explicit scoping instead of the default package private level
+src/model/tower/BasicTower.java:28:	Field isShooting has the same name as a method
+src/model/tower/BasicTower.java:28:	Field isShooting has the same name as a method
+src/model/tower/BasicTower.java:28:	Private field 'isShooting' could be made final; it is only initialized in the declaration or constructor.
+src/model/tower/BasicTower.java:28:	Private field 'isShooting' could be made final; it is only initialized in the declaration or constructor.
+src/model/tower/BasicTower.java:182:	Avoid unnecessary if..then..else statements when returning booleans
+src/model/tower/BasicTower.java:182:	Avoid unnecessary if..then..else statements when returning booleans
+src/model/tower/Tower.java:51:	Avoid using implementation types like 'ArrayList'; use the interface instead
+src/model/tower/Tower.java:51:	Avoid using implementation types like 'ArrayList'; use the interface instead
+src/model/wave/WaveImpl.java:71:	Avoid throwing null pointer exceptions.
+src/model/wave/WaveImpl.java:71:	Avoid throwing null pointer exceptions.
+src/test/MapTest.java:35:	An empty statement (semicolon) not part of a loop
+src/test/MapTest.java:35:	An empty statement (semicolon) not part of a loop
+src/test/TestEnemies.java:14:	Private field 'monster' could be made final; it is only initialized in the declaration or constructor.
+src/test/TestEnemies.java:14:	Private field 'monster' could be made final; it is only initialized in the declaration or constructor.
+src/test/TestEnemies.java:26:	Local variable 'mappa' could be declared final
+src/test/TestEnemies.java:26:	Local variable 'mappa' could be declared final
+src/test/TestTower.java:21:	Private field 't' could be made final; it is only initialized in the declaration or constructor.
+src/test/TestTower.java:21:	Private field 't' could be made final; it is only initialized in the declaration or constructor.
+src/test/TestTower.java:22:	Private field 'm' could be made final; it is only initialized in the declaration or constructor.
+src/test/TestTower.java:22:	Private field 'm' could be made final; it is only initialized in the declaration or constructor.
+src/test/TestTower.java:24:	Private field 'p' could be made final; it is only initialized in the declaration or constructor.
+src/test/TestTower.java:24:	Private field 'p' could be made final; it is only initialized in the declaration or constructor.
+src/test/TestTower.java:25:	Private field 'mp' could be made final; it is only initialized in the declaration or constructor.
+src/test/TestTower.java:25:	Private field 'mp' could be made final; it is only initialized in the declaration or constructor.
+src/test/TestTower.java:35:	Local variable 'b' could be declared final
+src/test/TestTower.java:35:	Local variable 'b' could be declared final
+src/test/TestTower.java:39:	Local variable 's' could be declared final
+src/test/TestTower.java:39:	Local variable 's' could be declared final
+src/utilityclasses/Pair.java:58:	Local variable 'other' could be declared final
+src/utilityclasses/Pair.java:58:	Local variable 'other' could be declared final
+src/view/gameview/GameScreen.java:311:	Parameter 'volume' is not assigned and could be declared final
+src/view/gameview/GameScreen.java:311:	Parameter 'volume' is not assigned and could be declared final
+src/view/gameview/GameScreen.java:323:	Avoid using implementation types like 'ArrayList'; use the interface instead
+src/view/gameview/GameScreen.java:323:	Avoid using implementation types like 'ArrayList'; use the interface instead
+src/view/gameview/GameScreen.java:324:	Local variable 'p' could be declared final
+src/view/gameview/GameScreen.java:324:	Local variable 'p' could be declared final
+src/view/gameview/GameScreen.java:325:	Local variable 'j' could be declared final
+src/view/gameview/GameScreen.java:325:	Local variable 'j' could be declared final
+src/view/gameview/GameScreen.java:326:	Local variable 't' could be declared final
+src/view/gameview/GameScreen.java:326:	Local variable 't' could be declared final
+src/view/gameview/GameScreen.java:353:	Local variable 'e' could be declared final
+src/view/gameview/GameScreen.java:353:	Local variable 'e' could be declared final
+src/view/gameview/GameScreen.java:408:	Local variable 'v' could be declared final
+src/view/gameview/GameScreen.java:408:	Local variable 'v' could be declared final
+src/view/gameview/GameScreen.java:463:	Local variable 'v' could be declared final
+src/view/gameview/GameScreen.java:463:	Local variable 'v' could be declared final
+src/view/gameview/Lose.java:22:	Avoid unused imports such as 'view.mainmenu.ImageLoader'
+src/view/gameview/Lose.java:22:	Avoid unused imports such as 'view.mainmenu.ImageLoader'
+src/view/gameview/Lose.java:27:	A method/constructor should not explicitly throw java.lang.Exception
+src/view/gameview/Lose.java:27:	A method/constructor should not explicitly throw java.lang.Exception
+src/view/gameview/Win.java:22:	Avoid unused imports such as 'view.mainmenu.ImageLoader'
+src/view/gameview/Win.java:22:	Avoid unused imports such as 'view.mainmenu.ImageLoader'
+src/view/mainmenu/Difficulty.java:6:	Avoid unused imports such as 'view.gameview.GameScreen'
+src/view/mainmenu/Difficulty.java:6:	Avoid unused imports such as 'view.gameview.GameScreen'
+src/view/mainmenu/Difficulty.java:32:	A method/constructor should not explicitly throw java.lang.Exception
+src/view/mainmenu/Difficulty.java:32:	A method/constructor should not explicitly throw java.lang.Exception
+src/view/mainmenu/ImageLoader.java:4:	Avoid unused imports such as 'java.io.InputStream'
+src/view/mainmenu/ImageLoader.java:4:	Avoid unused imports such as 'java.io.InputStream'
+src/view/mainmenu/ImageLoader.java:5:	Avoid unused imports such as 'java.nio.file.Files'
+src/view/mainmenu/ImageLoader.java:5:	Avoid unused imports such as 'java.nio.file.Files'
+src/view/mainmenu/ImageLoader.java:6:	Avoid unused imports such as 'java.nio.file.Paths'
+src/view/mainmenu/ImageLoader.java:6:	Avoid unused imports such as 'java.nio.file.Paths'
+src/view/mainmenu/ImageLoader.java:16:	Private field 'imgv1' could be made final; it is only initialized in the declaration or constructor.
+src/view/mainmenu/ImageLoader.java:16:	Private field 'imgv1' could be made final; it is only initialized in the declaration or constructor.
+src/view/mainmenu/LayoutImages.java:6:	Avoid unused imports such as 'javafx.scene.image.Image'
+src/view/mainmenu/LayoutImages.java:6:	Avoid unused imports such as 'javafx.scene.image.Image'
+src/view/mainmenu/MainMenu.java:3:	Avoid unused imports such as 'java.io.File'
+src/view/mainmenu/MainMenu.java:3:	Avoid unused imports such as 'java.io.File'
+src/view/mainmenu/MainMenu.java:7:	Avoid unused imports such as 'constants.GameConstants'
+src/view/mainmenu/MainMenu.java:7:	Avoid unused imports such as 'constants.GameConstants'
+src/view/mainmenu/MainMenu.java:27:	Private field 'gc' could be made final; it is only initialized in the declaration or constructor.
+src/view/mainmenu/MainMenu.java:27:	Private field 'gc' could be made final; it is only initialized in the declaration or constructor.
+src/view/mainmenu/MainMenu.java:29:	Private field 'name' could be made final; it is only initialized in the declaration or constructor.
+src/view/mainmenu/MainMenu.java:29:	Private field 'name' could be made final; it is only initialized in the declaration or constructor.
+src/view/mainmenu/MainMenu.java:36:	Avoid unused private fields such as 'vol'.
+src/view/mainmenu/MainMenu.java:36:	Avoid unused private fields such as 'vol'.
+src/view/mainmenu/PlayerName.java:8:	Avoid unused imports such as 'controller.gamecontroller.GameControllerImpl'
+src/view/mainmenu/PlayerName.java:8:	Avoid unused imports such as 'controller.gamecontroller.GameControllerImpl'
+src/view/mainmenu/PlayerName.java:29:	Private field 'gc' could be made final; it is only initialized in the declaration or constructor.
+src/view/mainmenu/PlayerName.java:29:	Private field 'gc' could be made final; it is only initialized in the declaration or constructor.
+src/view/mainmenu/PlayerName.java:87:	Parameter 'd' is not assigned and could be declared final
+src/view/mainmenu/PlayerName.java:87:	Parameter 'd' is not assigned and could be declared final
